@@ -123,6 +123,7 @@ def test_khoca():
     """
     # Test according to the examples of __init__.py
     KH = InteractiveCalculator()
+    assert 'Frobenius algebra:' in repr(KH)
     print(KH)
     print(KH('braidaBaB'))
     res_trefoil, messages = KH('braidaaa', print_messages=True)

@@ -296,17 +296,12 @@ class InteractiveCalculator:
         # capture print output from the shared library
         # and use the to set the description resp.
         # return it optionally to the user
-        import py
-        capture = py.io.StdCaptureFD(err=False, in_=False)
+        from wurlitzer import pipes
 
-        try:
+        with pipes(stderr=None) as (out, _):
             with self._stack:
                 res = run_commandline(arg_list, no_print, progress)
-        except:
-            out, err = capture.reset()
-            raise
-
-        out, err = capture.reset()
+        out = out.read()
         if not self._description and out:
             self._description = out.strip('\n')
 

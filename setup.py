@@ -133,6 +133,5 @@ setup(name = khoca_pkg,
       },
       ext_modules=[pui_ext]+cythonize('src/python_interface/pui.pyx'),
       package_data={khoca_pkg: data_files},
-      include_package_data=True,
-      install_requires=[]
+      include_package_data=True
 )
