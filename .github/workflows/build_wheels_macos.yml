@@ -14,7 +14,8 @@ jobs:
       operating-systems: >-
         ["macos"]
       system-versions: >-
-        ["14", "15"]
+        ["15", "26"]
+      macos-deployment-target: "15.0"
 
   pypi-publish:
     # https://github.com/pypa/gh-action-pypi-publish
