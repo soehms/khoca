@@ -36,7 +36,9 @@ elif [[ $CIBW_PLATFORM == "Darwin" ]]; then
     fi
 elif [[ $CIBW_PLATFORM == *"MINGW64_NT"* ]]; then
     echo "platform is Windows."
-    bash install-pari.sh "$(pwd)/Pari42"
+    # Keep the prefix relative: PARI's MinGW install mishandles drive-letter
+    # absolute paths passed through MSYS2.
+    bash install-pari.sh ..
     ln -fs /ucrt64/include/gmp.h /usr/include
     if [[ $DEBUG == "Y" ]] || [[ $DEBUG == "W" ]]; then
         echo "LDD u $(ldd /c/msys64/ucrt64/lib/libgmp.a)"
