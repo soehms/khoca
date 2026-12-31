@@ -1,1 +1,1 @@
-version = '1.6.beta6'
+version = '1.6.beta7'
